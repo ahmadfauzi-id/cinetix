@@ -1,0 +1,864 @@
+:root {
+    --bg-1: #06141d;
+    --bg-2: #0d2a3a;
+    --panel: #ecf3f7;
+    --ink: #11313f;
+    --muted: #4d6874;
+    --accent: #ff6b2d;
+    --accent-2: #ffd166;
+    --success: #139b6d;
+    --danger: #d64545;
+    --line: #d2dee5;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: "Manrope", sans-serif;
+    color: var(--ink);
+    background:
+        radial-gradient(circle at 15% 10%, #214f64 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, #0a7f8d 0%, transparent 35%),
+        linear-gradient(140deg, var(--bg-1), var(--bg-2));
+    padding: 26px;
+    overflow-x: hidden;
+}
+
+.bg-orb {
+    position: fixed;
+    border-radius: 999px;
+    filter: blur(12px);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.bg-orb-1 {
+    width: 240px;
+    height: 240px;
+    top: -50px;
+    right: 10%;
+    background: rgba(255, 209, 102, 0.22);
+}
+
+.bg-orb-2 {
+    width: 280px;
+    height: 280px;
+    bottom: -80px;
+    left: 6%;
+    background: rgba(255, 107, 45, 0.16);
+}
+
+.app-shell {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 22px;
+}
+
+.app-hero {
+    background: linear-gradient(185deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.04));
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 22px;
+    padding: 28px 24px;
+    color: #eaf6fd;
+    backdrop-filter: blur(10px);
+    animation: rise-in 500ms ease-out;
+}
+
+.kicker {
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-size: 12px;
+    opacity: 0.9;
+}
+
+.app-hero h1 {
+    margin-top: 12px;
+    font-family: "Bebas Neue", sans-serif;
+    letter-spacing: 0.03em;
+    font-size: 56px;
+    line-height: 0.95;
+}
+
+.hero-text {
+    margin-top: 18px;
+    line-height: 1.6;
+    color: #c8dde9;
+}
+
+.hero-stats {
+    margin-top: 26px;
+    display: grid;
+    gap: 12px;
+}
+
+.stat-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.stat-label {
+    font-size: 13px;
+    color: #d2eaf7;
+}
+
+.stat-value {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--accent-2);
+}
+
+.app-main {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(241, 247, 251, 0.93));
+    border-radius: 22px;
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    padding: 22px;
+    box-shadow: 0 24px 38px rgba(0, 16, 24, 0.28);
+}
+
+.progress-track {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.progress-step {
+    text-align: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: #6d8592;
+    background: #dbe7ed;
+    border-radius: 999px;
+    padding: 8px;
+    transition: all 220ms ease;
+}
+
+.progress-step.active {
+    color: #fff;
+    background: linear-gradient(120deg, #ff6b2d, #ff9c47);
+    box-shadow: 0 9px 18px rgba(255, 107, 45, 0.28);
+}
+
+.section {
+    display: none;
+    animation: slide-fade 260ms ease;
+}
+
+.section.active {
+    display: block;
+}
+
+.card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 24px;
+}
+
+.card h2 {
+    font-family: "Bebas Neue", sans-serif;
+    letter-spacing: 0.04em;
+    font-size: 36px;
+    color: #1e4c60;
+}
+
+.card-subtitle {
+    margin-top: 4px;
+    margin-bottom: 20px;
+    color: var(--muted);
+}
+
+.selection-layout {
+    display: grid;
+    gap: 14px;
+}
+
+.picker-block {
+    background: #ffffff;
+    border: 1px solid #d8e4eb;
+    border-radius: 14px;
+    padding: 14px;
+}
+
+.picker-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 10px;
+}
+
+.picker-header h3 {
+    font-size: 16px;
+    color: #1f4e62;
+}
+
+.picker-header span {
+    font-size: 12px;
+    color: #6b8593;
+    font-weight: 700;
+}
+
+.movie-card-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.movie-card {
+    border: 1px solid #d4e0e7;
+    background: #f9fcff;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 180ms ease;
+}
+
+.movie-card:hover {
+    transform: translateY(-1px);
+    border-color: #96b8ca;
+}
+
+.movie-card.selected {
+    border-color: #ff7d34;
+    box-shadow: 0 0 0 3px rgba(255, 125, 52, 0.2);
+}
+
+.movie-poster {
+    padding: 10px;
+    min-height: 86px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    color: #fff;
+}
+
+.movie-title {
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.movie-meta {
+    font-size: 11px;
+    opacity: 0.9;
+}
+
+.movie-info {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 10px;
+    font-size: 12px;
+    color: #406173;
+    font-weight: 700;
+}
+
+.theatre-card-list {
+    display: grid;
+    gap: 9px;
+}
+
+.theatre-card {
+    border: 1px solid #d4e1e8;
+    border-radius: 12px;
+    padding: 10px 12px;
+    background: #f8fbfe;
+    cursor: pointer;
+    transition: all 180ms ease;
+}
+
+.theatre-card:hover {
+    border-color: #8bb2c5;
+    background: #f1f8fd;
+}
+
+.theatre-card.selected {
+    border-color: #ff7d34;
+    box-shadow: 0 0 0 3px rgba(255, 125, 52, 0.18);
+    background: #fff8f2;
+}
+
+.theatre-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+}
+
+.theatre-name {
+    font-weight: 800;
+    color: #1c4b5f;
+}
+
+.theatre-badge {
+    font-size: 11px;
+    font-weight: 800;
+    color: #a85a1e;
+    background: #ffe8d8;
+    border-radius: 999px;
+    padding: 4px 8px;
+}
+
+.theatre-sub {
+    font-size: 12px;
+    color: #5f7986;
+}
+
+.showtime-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.showtime-chip {
+    border: 1px solid #b8cad4;
+    border-radius: 999px;
+    background: #fff;
+    color: #2b5568;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+.showtime-chip.selected {
+    color: #fff;
+    border-color: #ff7d34;
+    background: linear-gradient(120deg, #ff6b2d, #ff9950);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.form-group {
+    margin-bottom: 12px;
+}
+
+.form-group.small {
+    margin-bottom: 0;
+}
+
+.form-group label {
+    display: inline-block;
+    margin-bottom: 7px;
+    color: #264f60;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    height: 44px;
+    border: 1px solid #bed0da;
+    border-radius: 10px;
+    background: #fff;
+    color: #143645;
+    padding: 0 12px;
+    font-size: 14px;
+    font-family: "Manrope", sans-serif;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #f38d4a;
+    box-shadow: 0 0 0 4px rgba(243, 141, 74, 0.18);
+}
+
+select {
+    appearance: none;
+    padding-right: 34px;
+    background-image: linear-gradient(45deg, transparent 50%, #567989 50%), linear-gradient(135deg, #567989 50%, transparent 50%);
+    background-position: calc(100% - 16px) 18px, calc(100% - 11px) 18px;
+    background-size: 5px 5px, 5px 5px;
+    background-repeat: no-repeat;
+}
+
+.button-group {
+    margin-top: 18px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    border: 0;
+    border-radius: 999px;
+    height: 42px;
+    padding: 0 22px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+}
+
+.btn-primary {
+    color: #fff;
+    background: linear-gradient(120deg, #ff6b2d, #ff9c47);
+    box-shadow: 0 10px 16px rgba(255, 107, 45, 0.25);
+}
+
+.btn-ghost {
+    color: #1f4d62;
+    background: #dde9ef;
+}
+
+.btn-danger {
+    color: #fff;
+    background: linear-gradient(120deg, #cd3636, #de5959);
+}
+
+.summary-box {
+    border: 1px dashed #b8cad4;
+    border-radius: 14px;
+    background: #fff;
+    padding: 14px;
+}
+
+.summary-box.compact {
+    margin-bottom: 14px;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 2px;
+    border-bottom: 1px solid #e6edf1;
+}
+
+.detail-row:last-child {
+    border-bottom: 0;
+}
+
+.detail-label {
+    font-size: 13px;
+    color: #4f6773;
+    font-weight: 700;
+}
+
+.detail-value {
+    font-size: 14px;
+    color: #173949;
+    font-weight: 800;
+    text-align: right;
+}
+
+.price {
+    color: #c3531e;
+}
+
+.radio-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.radio-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #bfd0da;
+    background: #fff;
+    cursor: pointer;
+}
+
+.radio-option input {
+    accent-color: #ff7d34;
+}
+
+.ticket-head {
+    margin-bottom: 12px;
+    border-radius: 12px;
+    padding: 12px 14px;
+    background: linear-gradient(120deg, #e6f7ef, #f3fdef);
+    color: #1f7359;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.success-card {
+    border-color: #acd8c8;
+}
+
+.cancel-card {
+    text-align: center;
+}
+
+/* Ticket Styles */
+.ticket-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.ticket-card {
+    background: linear-gradient(180deg, #ffffff 0%, #faf8f5 100%);
+    border: 2px solid #e8d7c8;
+    border-radius: 16px;
+    padding: 0;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(30, 79, 98, 0.15);
+}
+
+.ticket-header {
+    background: linear-gradient(90deg, #1e4c60 0%, #2d6f8e 100%);
+    color: #fff;
+    padding: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.ticket-logo {
+    font-family: "Bebas Neue", sans-serif;
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: 0.05em;
+}
+
+.ticket-status {
+    font-size: 14px;
+    font-weight: 700;
+    padding: 6px 12px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 999px;
+}
+
+.ticket-movie {
+    padding: 20px 18px;
+    background: linear-gradient(180deg, #f7ede5 0%, #fff4ed 100%);
+    text-align: center;
+    border-bottom: 1px solid #e8d7c8;
+}
+
+.ticket-movie h2 {
+    font-family: "Bebas Neue", sans-serif;
+    font-size: 48px;
+    color: #1e4c60;
+    margin: 0;
+    letter-spacing: 0.08em;
+    text-shadow: 2px 2px 0 rgba(255, 255, 255, 0.8);
+}
+
+.ticket-movie p {
+    font-size: 13px;
+    color: #8b6f5f;
+    margin: 6px 0 0 0;
+}
+
+.ticket-divider {
+    height: 2px;
+    background: repeating-linear-gradient(
+        90deg,
+        #c8b5a3,
+        #c8b5a3 8px,
+        transparent 8px,
+        transparent 16px
+    );
+}
+
+.ticket-cinema-block {
+    padding: 16px 18px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.cinema-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.cinema-label {
+    font-size: 11px;
+    font-weight: 900;
+    color: #6b8593;
+    letter-spacing: 0.08em;
+}
+
+.cinema-value {
+    font-size: 14px;
+    font-weight: 800;
+    color: #1e4c60;
+}
+
+.ticket-info-grid {
+    padding: 16px 18px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    background: #f9f7f4;
+}
+
+.info-block {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    text-align: center;
+}
+
+.info-label {
+    font-size: 10px;
+    font-weight: 900;
+    color: #6b8593;
+    letter-spacing: 0.08em;
+}
+
+.info-value {
+    font-size: 15px;
+    font-weight: 800;
+    color: #1e4c60;
+}
+
+.info-value.big {
+    font-size: 24px;
+    color: #ff7d34;
+}
+
+.ticket-code-block {
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.barcode-area {
+    width: 100%;
+    background: #fff;
+    padding: 12px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+}
+
+.barcode {
+    width: 100%;
+    max-width: 200px;
+    height: 50px;
+}
+
+#ticketBarcode {
+    width: 100%;
+    height: 100%;
+    max-width: 200px;
+}
+
+.booking-code {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    text-align: center;
+}
+
+.code-label {
+    font-size: 11px;
+    font-weight: 900;
+    color: #6b8593;
+    letter-spacing: 0.08em;
+}
+
+.code-value {
+    font-size: 22px;
+    font-family: "Courier New", monospace;
+    font-weight: 900;
+    color: #ff7d34;
+    letter-spacing: 0.03em;
+}
+
+.ticket-price-block {
+    padding: 14px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    font-size: 13px;
+}
+
+.price-row.total {
+    border-top: 2px solid #e8d7c8;
+    border-bottom: 2px solid #e8d7c8;
+    padding: 10px 0;
+    font-size: 15px;
+    font-weight: 900;
+}
+
+.price-label {
+    color: #6b8593;
+    font-weight: 700;
+}
+
+.price-amount {
+    color: #1e4c60;
+    font-weight: 800;
+}
+
+.price-row.total .price-amount {
+    color: #ff7d34;
+    font-size: 18px;
+}
+
+.ticket-footer {
+    padding: 14px 18px;
+    background: #f9f7f4;
+}
+
+.visitor-block {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.visitor-label {
+    font-size: 11px;
+    font-weight: 900;
+    color: #6b8593;
+    letter-spacing: 0.08em;
+}
+
+.visitor-name {
+    font-size: 16px;
+    font-weight: 800;
+    color: #1e4c60;
+}
+
+.ticket-bottom {
+    padding: 16px 18px;
+    background: linear-gradient(180deg, #ffe8d8 0%, #fff4ed 100%);
+    text-align: center;
+    border-top: 1px solid #e8d7c8;
+}
+
+.bottom-message {
+    font-size: 13px;
+    font-weight: 700;
+    color: #8b4513;
+    margin: 0 0 6px 0;
+}
+
+.validity {
+    font-size: 11px;
+    color: #a85a1e;
+    margin: 0;
+}
+
+.ticket-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+@media (max-width: 760px) {
+    .ticket-movie h2 {
+        font-size: 36px;
+    }
+
+    .ticket-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ticket-cinema-block {
+        grid-template-columns: 1fr;
+    }
+}
+
+@keyframes slide-fade {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes rise-in {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 1024px) {
+    .app-shell {
+        grid-template-columns: 1fr;
+    }
+
+    .app-hero {
+        padding: 22px;
+    }
+}
+
+@media (max-width: 760px) {
+    body {
+        padding: 14px;
+    }
+
+    .app-main {
+        padding: 16px;
+    }
+
+    .card {
+        padding: 18px;
+    }
+
+    .card h2 {
+        font-size: 30px;
+    }
+
+    .progress-track {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .form-grid,
+    .radio-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .movie-card-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .btn {
+        width: 100%;
+    }
+}

@@ -1,0 +1,80 @@
+{
+  "movies": [
+    {
+      "id": 1,
+      "name": "JUMBO",
+      "genre": "Animasi, Petualangan",
+      "duration": "102 min",
+      "rating": "SU"
+    },
+    {
+      "id": 2,
+      "name": "PABRIK GULA",
+      "genre": "Horor, Thriller",
+      "duration": "118 min",
+      "rating": "D17+"
+    },
+    {
+      "id": 3,
+      "name": "THUNDERBOLTS*",
+      "genre": "Action, Sci-Fi",
+      "duration": "126 min",
+      "rating": "R13+"
+    },
+    {
+      "id": 4,
+      "name": "KOMANG",
+      "genre": "Drama, Romance",
+      "duration": "109 min",
+      "rating": "R13+"
+    }
+  ],
+  "theaters": [
+    {
+      "id": 1,
+      "name": "Plaza Indonesia XXI",
+      "city": "Jakarta Pusat",
+      "format": "Premiere",
+      "ticketPrice": 75000,
+      "showtimes": ["12:15", "15:00", "18:00", "20:45"]
+    },
+    {
+      "id": 2,
+      "name": "Summarecon Mall Kelapa Gading XXI",
+      "city": "Jakarta Utara",
+      "format": "Deluxe",
+      "ticketPrice": 55000,
+      "showtimes": ["11:30", "14:20", "17:10", "20:00"]
+    },
+    {
+      "id": 3,
+      "name": "Ciputra World XXI",
+      "city": "Surabaya",
+      "format": "IMAX",
+      "ticketPrice": 85000,
+      "showtimes": ["10:45", "13:40", "16:30", "19:25"]
+    },
+    {
+      "id": 4,
+      "name": "Paris Van Java XXI",
+      "city": "Bandung",
+      "format": "Deluxe",
+      "ticketPrice": 50000,
+      "showtimes": ["11:10", "14:00", "16:50", "19:40"]
+    }
+  ],
+  "paymentMethods": [
+    { "id": 1, "name": "Credit Card", "code": "credit_card" },
+    { "id": 2, "name": "Debit Card", "code": "debit_card", "default": true },
+    { "id": 3, "name": "Net Banking", "code": "net_banking" },
+    { "id": 4, "name": "Paytm Wallet", "code": "paytm_wallet" }
+  ],
+  "systemSettings": {
+    "appName": "CineTix Booking",
+    "version": "2.0.0",
+    "currency": "IDR",
+    "currencySymbol": "Rp",
+    "maxTicketsPerBooking": 10,
+    "minTicketsPerBooking": 1
+  }
+}
